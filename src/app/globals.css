@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-blue: #146d9d;
+    --primary-blue-light: #0a8fd9;
+    --bg-light: #f4f7f9;
+    --text-dark: #333333;
+    --accent-red: #bb1717;
+    --border-color: #e5e7eb;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-dark);
+    background-color: #fff;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-2xl font-bold text-[#146d9d] mb-1;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-[#146d9d] flex items-center gap-2;
+  }
+
+  .section-subtitle::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0 4 Q10 0, 20 4 T40 4' fill='none' stroke='%23146d9d' stroke-width='2'/%3E%3C/svg%3E") no-repeat center;
+  }
+
+  .news-card {
+    @apply bg-white border border-gray-100 rounded-sm p-4 hover:shadow-md transition-shadow;
+  }
+
+  .quick-link-card {
+    @apply flex items-center gap-3 p-4 bg-white border border-gray-200 rounded hover:border-[#146d9d] hover:shadow-sm transition-all cursor-pointer;
+  }
+
+  .date-badge {
+    @apply bg-[#146d9d] text-white text-center px-2 py-1 min-w-[60px];
+  }
+
+  .date-badge-day {
+    @apply text-2xl font-bold leading-tight;
+  }
+
+  .date-badge-month {
+    @apply text-xs;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #146d9d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0a8fd9;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
